@@ -1,19 +1,9 @@
 import numpy as np
 
-def sigmoid(x):
+def sigmoid(x: list | float) -> np.ndarray | float:
     """
-    Vectorized sigmoid function.
+    Returns the sigmoid value for a scalar or each element of a list.
     """
-    # Write code here
-    # temp = np.asarray(x, dtype=float)
-    # res = [1/(1+np.exp(-x)) for x in temp]
-   
-    # if len(res) == 1:
-    #     return res[0]
-    # return np.array(res)
-    if isinstance(x, int) or isinstance(x, float):
-        return 1/(1+np.exp(-x))
-    temp = np.asarray(x, dtype=float)
-    res = [1/(1+np.exp(-x)) for x in temp]
-    return np.array(res)
-    
+        # Write code here
+    x = np.atleast_1d(x)
+    return 1 / (1 + np.exp(-x))
