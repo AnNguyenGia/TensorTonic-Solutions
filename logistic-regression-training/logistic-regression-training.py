@@ -16,8 +16,9 @@ def train_logistic_regression(X: np.ndarray, y: np.ndarray, lr: float = 0.1, ste
     # Write code here
     for i in range(steps):
         y_pred = _sigmoid(w@X.T + b)
-        grad_w = X.T @ (y_pred-y) / len(y)
-        grad_b = np.mean(y_pred-y)
+        temp = y_pred - y
+        grad_w = X.T @ (temp) / len(y)
+        grad_b = np.mean(temp)
         w -= lr * grad_w
         b -= lr * grad_b
 
