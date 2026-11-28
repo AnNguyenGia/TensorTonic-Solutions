@@ -1,31 +1,25 @@
 import numpy as np
 
-def _sigmoid(z):
-    """Numerically stable sigmoid implementation."""
+def _sigmoid(z: np.ndarray) -> np.ndarray:
+    """
+    Returns elementwise sigmoid values.
+    """
     return np.where(z >= 0, 1/(1+np.exp(-z)), np.exp(z)/(1+np.exp(z)))
 
-def train_logistic_regression(X, y, lr=0.1, steps=1000):
+def train_logistic_regression(X: np.ndarray, y: np.ndarray, lr: float = 0.1, steps: int = 1000) -> tuple[np.ndarray, float]:
     """
-    Train logistic regression via gradient descent.
-    Return (w, b).
+    Returns the trained weights and bias as (w, b).
     """
-    # Write code where
-    w = np.zeros(X.shape[1])
-    h = 0
-    n = X.shape[0]
-    minLoss = 100
-    W = H = None
-    for _ in range(steps):
-        z = np.dot(X, w.T) + h
-        p = _sigmoid(z)
-        update_w = np.dot(p-y, X)/n
-        update_h = np.mean(p-y)
-        loss = -np.mean(y*np.log(p)+(1-y)*np.log(1-p))
-        w -= update_w*lr
-        h -= update_h*lr
-        if loss < minLoss:
-            W = w
-            H = h
-        
+    
+    w = np.zeros(X[0].shape)
+    b = 0
+    # Write code here
+    for i in range(steps):
+        y_pred = _sigmoid(w@X.T + b)
+        grad_w = X.T @ (y_pred-y) / len(y)
+        grad_b = np.mean(y_pred-y)
+        w -= lr * grad_w
+        b -= lr * grad_b
 
-    return W, H
+    return (w, b)
+        
